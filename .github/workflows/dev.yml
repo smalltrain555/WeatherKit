@@ -86,7 +86,7 @@ jobs:
           test -s dist/response.dev.bundle.js
           for file in dist/iRingo.WeatherKit.dev.sgmodule dist/iRingo.WeatherKit.dev.plugin dist/iRingo.WeatherKit.dev.snippet dist/iRingo.WeatherKit.dev.stoverride; do
             test -s "$file"
-            grep -Fq "https://gist.githubusercontent.com/VirgilClyne/862db28df04be7523476d10b61b128f2/raw/" "$file"
+            grep -Fq "https://gist.githubusercontent.com/smalltrain555/32462c891c416fd066a28cf693dca63d/raw/" "$file"
             grep -Fq "request.dev.bundle.js" "$file"
             grep -Fq "response.dev.bundle.js" "$file"
           done

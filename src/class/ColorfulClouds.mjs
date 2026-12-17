@@ -289,7 +289,10 @@ export default class ColorfulClouds {
                                 temporarilyUnavailable: false,
                                 sourceType: "MODELED",
                             };
-                            body.result.minutely.probability = body.result.minutely.probability.map(probability => Math.round(probability * 100));
+                            const { minutely } = body.result;
+                            // 整组共用同一单位，百分比数组中的 1 表示 1%。
+                            const isFractional = minutely.probability.every(value => value <= 1);
+                            minutely.probability = minutely.probability.map(value => Math.min(100, Math.max(0, isFractional ? Math.round(value * 100) : value)));
                             let minuteStemp = new Date(body?.server_time * 1000).setSeconds(0, 0);
                             minuteStemp = minuteStemp.valueOf() / 1000 - 60;
                             forecastNextHour = {

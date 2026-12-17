@@ -111,7 +111,7 @@ jobs:
           test -s dist/response.bundle.js
           for file in dist/iRingo.WeatherKit.sgmodule dist/iRingo.WeatherKit.lpx dist/iRingo.WeatherKit.snippet dist/iRingo.WeatherKit.stoverride dist/iRingo.WeatherKit.yaml; do
             test -s "$file"
-            grep -Fq "https://github.com/NSRingo/WeatherKit/releases/download/v" "$file"
+            grep -Fq "https://github.com/smalltrain555/WeatherKit/releases/download/v" "$file"
             grep -Fq "request.bundle.js" "$file"
             grep -Fq "response.bundle.js" "$file"
           done

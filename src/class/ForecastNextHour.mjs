@@ -27,6 +27,7 @@ export default class ForecastNextHour {
             小雨: "DRIZZLE",
             下雨: "RAIN",
             中雨: "RAIN",
+            降水: "RAIN",
             大雨: "HEAVY_RAIN",
             小雪: "FLURRIES",
             下雪: "SNOW",
@@ -38,6 +39,7 @@ export default class ForecastNextHour {
             晴朗: "CLEAR",
             雨夹雪: "SLEET",
             rain: "RAIN",
+            precipitation: "RAIN",
             雨: "RAIN",
             snow: "SNOW",
             雪: "SNOW",
@@ -158,6 +160,9 @@ export default class ForecastNextHour {
                 // 可能降水
                 switch (precipitationType) {
                     case "RAIN":
+                        minute.condition = "POSSIBLE_DRIZZLE";
+                        break;
+                    case "CLEAR":
                         minute.condition = "POSSIBLE_DRIZZLE";
                         break;
                     case "SNOW":
