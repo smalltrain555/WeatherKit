@@ -250,6 +250,34 @@ test("Minute to Summary to Condition retains six intermittent rain segments", ()
     assert.equal(conditions.length, summaries.length);
 });
 
+test("Only WK3 omits the final endTime, preserving all earlier segment boundaries", () => {
+    for (const pattern of ["R", "C", "CR", "RC", "CRC", "RCR"]) {
+        const minutes = ForecastNextHour.Minute(
+            [...pattern].flatMap((symbol, index) =>
+                [0, 1].map(offset => ({
+                    startTime: BASE_TIME + (2 * index + offset) * 60,
+                    precipitationChance: 100,
+                    precipitationIntensity: symbol === "R" ? 1 : 0,
+                })),
+            ),
+            "小雨",
+        );
+        for (const version of ["v2", "v3"]) {
+            const summaries = ForecastNextHour.Summary(minutes, version);
+            const conditions = ForecastNextHour.Condition(summaries, version);
+            assert.deepEqual(conditions.map(condition => condition.forecastToken), expectedTokens(pattern));
+            for (const segments of [summaries, conditions]) {
+                assert.equal(segments.length, pattern.length);
+                for (let i = 0; i < segments.length - 1; i++) {
+                    assert.equal(segments[i].endTime, segments[i + 1].startTime);
+                }
+                if (version === "v3") assert.equal(Object.hasOwn(segments.at(-1), "endTime"), false);
+                else assert.equal(segments.at(-1).endTime, 0);
+            }
+        }
+    }
+});
+
 test("Condition preserves empty output for missing or unsupported non-alternating summaries", () => {
     assert.deepEqual(ForecastNextHour.Condition([]), []);
     assert.deepEqual(ForecastNextHour.Condition(makeSummaries("RRC")), []);

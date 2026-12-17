@@ -401,7 +401,6 @@ test("Summary generates condition shape by target version at creation", async ()
         { startTime: 2000000000, summaryCondition: "RAIN", condition: "RAIN", precipitationChance: 80, precipitationIntensity: 1.5, clear: false },
         { startTime: 2000000060, summaryCondition: "RAIN", condition: "RAIN", precipitationChance: 80, precipitationIntensity: 1.5, clear: false },
     ];
-    // 公共逻辑一致，仅 condition 形态随 version 分流 / Shared logic, only the condition shape switches by version
     assert.equal(ForecastNextHour.Summary(minutes)[0].condition, "RAIN");
     assert.equal(ForecastNextHour.Summary(minutes, "v2")[0].condition, "RAIN");
     assert.deepEqual(ForecastNextHour.Summary(minutes, "v3")[0].condition, ["RAIN"]);

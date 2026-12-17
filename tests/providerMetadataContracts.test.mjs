@@ -68,6 +68,21 @@ test("ColorfulClouds maps the API latitude-longitude response order in every wea
     }
 });
 
+test("Both minutely providers leave the last WK3 endTime slots absent", async () => {
+    for (const Provider of [ColorfulClouds, QWeather]) {
+        const nextHour = await new Provider({ ...parameters, version: "v3" }, "token").Minutely();
+        const builder = new Builder();
+        builder.finish(WK3.Codec.encode("NextHourForecastData", builder, nextHour));
+        const forecast = WK3.NextHourForecastData.getRootAsNextHourForecastData(new ByteBuffer(builder.asUint8Array()));
+        assert.equal(forecast.summaryLength(), 1);
+        assert.equal(forecast.conditionLength(), 1);
+        for (const segment of [forecast.summary(0), forecast.condition(0)]) {
+            assert.equal(segment.bb.__offset(segment.bb_pos, 6), 0, Provider.name);
+            assert.equal(segment.endTime(), null, Provider.name);
+        }
+    }
+});
+
 test("ColorfulClouds generates target-version weather fields before WK3 encoding", async () => {
     const v2 = new ColorfulClouds(parameters, "token");
     const v3 = new ColorfulClouds({ ...parameters, version: "v3" }, "token");
